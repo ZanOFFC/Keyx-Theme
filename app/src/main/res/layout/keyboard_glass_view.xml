@@ -1,46 +1,453 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/keyboardRoot"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/outerContainer"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_keyboard_glass"
-    android:orientation="vertical"
-    android:paddingStart="6dp"
-    android:paddingTop="10dp"
-    android:paddingEnd="6dp"
-    android:paddingBottom="12dp">
+    android:background="@android:color/transparent">
 
     <LinearLayout
-        android:id="@+id/row1"
+        android:id="@+id/keyboardRoot"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginBottom="8dp"
-        android:gravity="center"
-        android:orientation="horizontal" />
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_keyboard_glass"
+        android:orientation="vertical"
+        android:paddingStart="6dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="10dp">
 
-    <LinearLayout
-        android:id="@+id/row2"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginBottom="8dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:paddingStart="14dp"
-        android:paddingEnd="14dp" />
+        <!-- TOP TOOLBAR (Selalu Tampil) -->
+        <LinearLayout
+            android:id="@+id/topToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:layout_marginBottom="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp">
 
-    <LinearLayout
-        android:id="@+id/row3"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginBottom="8dp"
-        android:gravity="center"
-        android:orientation="horizontal" />
+            <TextView
+                android:id="@+id/btnToolHome"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1.2"
+                android:background="@drawable/bg_key_action_glass"
+                android:gravity="center"
+                android:text="⌂ Home"
+                android:textColor="#111827"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
-    <LinearLayout
-        android:id="@+id/row4"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:gravity="center"
-        android:orientation="horizontal" />
+            <TextView
+                android:id="@+id/btnToolEmoji"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="0.8"
+                android:background="@drawable/bg_key_glass"
+                android:gravity="center"
+                android:text="😊"
+                android:textSize="15sp" />
 
-</LinearLayout>
+            <TextView
+                android:id="@+id/btnToolClip"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="0.8"
+                android:background="@drawable/bg_key_glass"
+                android:gravity="center"
+                android:text="📋"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/btnToolCopy"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_key_glass"
+                android:gravity="center"
+                android:text="Salin"
+                android:textColor="#111827"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/btnToolPaste"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_key_glass"
+                android:gravity="center"
+                android:text="Tempel"
+                android:textColor="#111827"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- PANEL 1: KEYBOARD UTAMA (QWERTY / SIMBOL) -->
+        <LinearLayout
+            android:id="@+id/panelKeys"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="visible">
+
+            <LinearLayout
+                android:id="@+id/row1"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginBottom="7dp"
+                android:gravity="center"
+                android:orientation="horizontal" />
+
+            <LinearLayout
+                android:id="@+id/row2"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginBottom="7dp"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp" />
+
+            <LinearLayout
+                android:id="@+id/row3"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginBottom="7dp"
+                android:gravity="center"
+                android:orientation="horizontal" />
+
+            <LinearLayout
+                android:id="@+id/row4"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:gravity="center"
+                android:orientation="horizontal" />
+        </LinearLayout>
+
+        <!-- PANEL 2: MENU HOME (DAFTAR FITUR KEYBOARD) -->
+        <LinearLayout
+            android:id="@+id/panelHomeMenu"
+            android:layout_width="match_parent"
+            android:layout_height="205dp"
+            android:orientation="vertical"
+            android:padding="4dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:gravity="center"
+                android:text="Menu Fitur Glass Keyboard"
+                android:textColor="#111827"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginBottom="6dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/menuItemEmoji"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_key_glass"
+                    android:gravity="center"
+                    android:text="😊\nEmoji Lengkap"
+                    android:textColor="#111827"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/menuItemClipboard"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_key_glass"
+                    android:gravity="center"
+                    android:text="📋\nRiwayat Copy"
+                    android:textColor="#111827"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/menuItemResize"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_key_glass"
+                    android:gravity="center"
+                    android:text="📐\nUbah Ukuran"
+                    android:textColor="#111827"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/menuItemSelectAll"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_key_glass"
+                    android:gravity="center"
+                    android:text="📑\nPilih Semua"
+                    android:textColor="#111827"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/menuItemCut"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_key_glass"
+                    android:gravity="center"
+                    android:text="✂️\nPotong (Cut)"
+                    android:textColor="#111827"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/menuItemBackToKeys"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_key_action_glass"
+                    android:gravity="center"
+                    android:text="⌨️\nKembali Ketik"
+                    android:textColor="#111827"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- PANEL 3: EMOJI LENGKAP -->
+        <LinearLayout
+            android:id="@+id/panelEmoji"
+            android:layout_width="match_parent"
+            android:layout_height="215dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/emojiCategoryBar"
+                android:layout_width="match_parent"
+                android:layout_height="34dp"
+                android:layout_marginBottom="4dp"
+                android:gravity="center"
+                android:orientation="horizontal" />
+
+            <ScrollView
+                android:id="@+id/emojiScrollView"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/emojiGridContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnEmojiBack"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1.5"
+                    android:background="@drawable/bg_key_action_glass"
+                    android:gravity="center"
+                    android:text="ABC"
+                    android:textColor="#111827"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnEmojiSpace"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="3"
+                    android:background="@drawable/bg_key_glass"
+                    android:gravity="center"
+                    android:text="spasi"
+                    android:textColor="#111827"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/btnEmojiDel"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1.5"
+                    android:background="@drawable/bg_key_action_glass"
+                    android:gravity="center"
+                    android:text="⌫"
+                    android:textColor="#111827"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- PANEL 4: RIWAYAT COPY / PASTE (CLIPBOARD) -->
+        <LinearLayout
+            android:id="@+id/panelClipboard"
+            android:layout_width="match_parent"
+            android:layout_height="215dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="34dp"
+                android:layout_marginBottom="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:paddingStart="4dp"
+                    android:text="Riwayat Copy (Ketuk untuk Tempel)"
+                    android:textColor="#111827"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnClearClipboard"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_key_glass"
+                    android:gravity="center"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:text="Hapus Semua"
+                    android:textColor="#DC2626"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/btnClipBack"
+                    android:layout_width="54dp"
+                    android:layout_height="28dp"
+                    android:background="@drawable/bg_key_action_glass"
+                    android:gravity="center"
+                    android:text="ABC"
+                    android:textColor="#111827"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <LinearLayout
+                    android:id="@+id/clipboardListContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+        </LinearLayout>
+
+        <!-- PANEL 5: UBAH UKURAN TINGGI & LEBAR KEYBOARD -->
+        <LinearLayout
+            android:id="@+id/panelResize"
+            android:layout_width="match_parent"
+            android:layout_height="205dp"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:padding="10dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/txtHeightLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tinggi Keyboard: 100%"
+                android:textColor="#111827"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <SeekBar
+                android:id="@+id/seekKbHeight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="12dp"
+                android:max="70"
+                android:progress="30" />
+
+            <TextView
+                android:id="@+id/txtWidthLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Lebar Keyboard: 100%"
+                android:textColor="#111827"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <SeekBar
+                android:id="@+id/seekKbWidth"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="14dp"
+                android:max="25"
+                android:progress="25" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnResizeReset"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_key_glass"
+                    android:gravity="center"
+                    android:text="Reset Ukuran (100%)"
+                    android:textColor="#111827"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/btnResizeDone"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_key_action_glass"
+                    android:gravity="center"
+                    android:text="Selesai (ABC)"
+                    android:textColor="#111827"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</FrameLayout>
