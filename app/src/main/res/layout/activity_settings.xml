@@ -20,21 +20,21 @@
             android:id="@+id/btnEnableKeyboard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="18dp"
             android:text="1. Aktifkan Glass Keyboard" />
 
         <Button
             android:id="@+id/btnSelectKeyboard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="8dp"
             android:text="2. Pilih Keyboard Aktif" />
 
         <Switch
             android:id="@+id/switchGlassMode"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="20dp"
             android:checked="true"
             android:text="Mode Glass UI (iOS Style)"
             android:textSize="16sp" />
@@ -42,7 +42,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="14dp"
             android:text="Transparansi Kaca (Opacity)" />
 
         <SeekBar
@@ -52,26 +52,54 @@
             android:max="100"
             android:progress="85" />
 
+        <TextView
+            android:id="@+id/txtSettingsHeight"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Tinggi Keyboard: 100%" />
+
+        <SeekBar
+            android:id="@+id/seekSettingsHeight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="70"
+            android:progress="30" />
+
+        <TextView
+            android:id="@+id/txtSettingsWidth"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Lebar Keyboard: 100%" />
+
+        <SeekBar
+            android:id="@+id/seekSettingsWidth"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="25"
+            android:progress="25" />
+
         <Button
             android:id="@+id/btnResetAppearance"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:text="Reset ke Tampilan Bawaan" />
+            android:layout_marginTop="22dp"
+            android:text="Reset ke Tampilan &amp; Ukuran Bawaan" />
 
         <Button
             android:id="@+id/btnSwitchToSystemDefault"
             style="?attr/materialButtonOutlinedStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="8dp"
             android:text="Kembali ke Keyboard Bawaan HP" />
 
         <EditText
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:hint="Coba ketik di sini untuk tes keyboard..." />
+            android:layout_marginTop="20dp"
+            android:hint="Coba ketik di sini untuk tes keyboard, emoji &amp; copy-paste..." />
 
     </LinearLayout>
 </ScrollView>
